@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret_${RANDOM:-1234}
+      MYSQL_DATABASE: helix_dev
+      MYSQL_USER: helix_usr
+      MYSQL_PASSWORD: dev_password_123
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - helix-net
+
+  web:
+    build: ./web
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+    networks:
+      - helix-net
+    restart: always
+
+networks:
+  helix-net:
+    driver: bridge

@@ -1,0 +1,36 @@
+- name: 'HACKTIFY: Setup NVTech Helix Development Console Lab'
+  id: 877b44d2-2cce-3133-f6c1-206bfb8c27d8
+  description: >-
+    The NVTech Helix Development Console is running on port 80. The platform
+    is an internal development console using JWT-based authentication and
+    role-based access control. Begin your assessment by looking for any
+    exposed configuration or environment files on the server. Use what you
+    find to gain initial access, then analyse the authentication token you
+    receive — pay close attention to how the server determines which key to
+    use for verification. Your objective is to escalate your privileges to
+    administrator and access the key management panel.
+  tactic: defense-evasion
+  technique_id: T1550.001
+  technique_name: 'Use Alternate Authentication Material: Application Access Token'
+  singleton: true
+  repeatable: false
+  delete_payload: false
+  executors:
+    - name: sh
+      platform: linux
+      command: |
+        git clone https://github.com/hacktifytechnologies/nvtech-helix-console /opt/hacktify/nvtech-helix-console
+        cd /opt/hacktify/nvtech-helix-console
+        chmod +x setup.sh
+        bash setup.sh -a
+      code: null
+      language: null
+      build_target: null
+      payloads: []
+      uploads: []
+      timeout: 300
+      parsers: []
+      cleanup: []
+      variations: []
+      additional_info: {}
+  requirements: []
